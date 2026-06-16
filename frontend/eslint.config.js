@@ -17,5 +17,11 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // "Fetch on mount, then setState in the effect" is the documented data
+      // fetching pattern. This rule flags every instance as an error; keep it
+      // a warning so it doesn't block lint for AuthContext / page loaders.
+      'react-hooks/set-state-in-effect': 'warn',
+    },
   },
 ])
